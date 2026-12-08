@@ -13,7 +13,6 @@
 require_once dirname(__FILE__) . '/../../../core/php/core.inc.php';
 
 header('Content-Type: application/json');
-header('Access-Control-Allow-Origin: *');
 
 // ---- Auth ----
 $connectedUser = null;

@@ -53,5 +53,4 @@ header('Content-Type: ' . $mimeType);
 header('Content-Disposition: inline; filename="' . rawurlencode($filename) . '"');
 header('Content-Length: ' . filesize($path));
 header('Cache-Control: private, no-cache');
-header('Access-Control-Allow-Origin: *');
 readfile($path);

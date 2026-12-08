@@ -19,7 +19,6 @@ require_once dirname(__FILE__) . '/../../../core/php/core.inc.php';
 header('Content-Type: text/event-stream');
 header('Cache-Control: no-cache');
 header('X-Accel-Buffering: no');   // disable nginx/Apache buffering
-header('Access-Control-Allow-Origin: *');
 
 ob_implicit_flush(true);
 if (ob_get_level()) ob_end_flush();
@@ -50,16 +49,14 @@ if (isConnect()) {
         $userProfil = $connectedUser->getProfils() === 'admin' ? 'admin' : 'user';
     } elseif ($hash !== '' && jeedom::apiAccess($hash, 'core')) {
         global $_USER_GLOBAL;
+        // Only accept a real Jeedom user (a bare core API key is rejected with 401)
         if (is_object($_USER_GLOBAL)) {
             $userLogin  = $_USER_GLOBAL->getLogin();
             $userProfil = $_USER_GLOBAL->getProfils() === 'admin' ? 'admin' : 'user';
-        } else {
-            // Core API key — use a synthetic admin identity
-            $userLogin  = 'api';
-            $userProfil = 'admin';
         }
     }
     if ($userLogin === null) {
+        http_response_code(401);
         sse_event('error', ['message' => '401 - Unauthorized']);
         exit;
     }
