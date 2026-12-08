@@ -6,13 +6,13 @@ La page de configuration est accessible via **Plugins → Alfred → Configurati
 
 ### Choix du fournisseur
 
-Alfred supporte trois fournisseurs :
+Alfred supporte trois fournisseurs (Gemini est déprécié) :
 
 | Fournisseur | Modèles typiques | Notes |
 |---|---|---|
-| **Anthropic** | claude-sonnet-4-6, claude-opus-4-7 | Streaming SSE natif |
-| **OpenAI** | gpt-4o, gpt-4o-mini, o1, o3 | Streaming SSE natif |
-| **Google Gemini** | gemini-1.5-pro, gemini-2.0-flash | Streaming simulé |
+| **Mistral** | mistral-large, mistral-small | Streaming SSE natif |
+| **Ollama** | modèles locaux | Streaming natif |
+| **Google Gemini** (déprécié) | gemini-1.5-pro, gemini-2.0-flash | Streaming simulé |
 
 ### Clé API
 

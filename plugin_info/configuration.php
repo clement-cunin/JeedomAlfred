@@ -42,7 +42,7 @@ $_js_i18n = [
 
 $_providers = [
     'mistral' => 'Mistral AI',
-    'gemini'  => 'Google (Gemini)',
+    'gemini'  => 'Google (Gemini) — ' . __('deprecated', __FILE__),
     'ollama'  => 'Ollama (local)',
 ];
 

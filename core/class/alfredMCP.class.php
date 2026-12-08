@@ -224,10 +224,10 @@ class alfredMCP
         // Some MCP servers respond with SSE (text/event-stream) instead of plain JSON.
         // Extract the JSON payload from the last non-empty "data:" line.
         $body = $raw;
-        if (str_contains($raw, 'data:')) {
+        if (strpos($raw, 'data:') !== false) {
             foreach (array_reverse(explode("\n", $raw)) as $line) {
                 $line = trim($line);
-                if (str_starts_with($line, 'data:')) {
+                if (strncmp($line, 'data:', 5) === 0) {
                     $body = trim(substr($line, 5));
                     break;
                 }

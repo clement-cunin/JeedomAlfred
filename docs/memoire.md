@@ -13,6 +13,8 @@ Alfred dispose d'un système de mémoire qui lui permet de retenir des informati
 
 À chaque début de conversation, Alfred charge toutes les mémoires applicables (globales + personnelles de l'utilisateur) et les intègre dans son prompt système. Il n'est pas nécessaire de rappeler ces informations à chaque message.
 
+Seul l'historique récent de la conversation est renvoyé au LLM (budget de contexte : derniers tours et résultats d'outils anciens tronqués, voir `docs/architecture.md`). Les mémoires, elles, sont toujours réinjectées dans le prompt système : ce qui doit être retenu durablement doit y être sauvegardé.
+
 ## Gestion par Alfred
 
 Alfred peut gérer sa propre mémoire directement dans la conversation, grâce à des outils internes :

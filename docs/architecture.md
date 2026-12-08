@@ -14,12 +14,11 @@ Navigateur
     └── POST /plugins/alfred/api/chat.php            → Agent IA (SSE streaming)
             │
             ├── alfredAgent          → Boucle ReAct
-            │       ├── alfredLLM    → Appel LLM (Claude / GPT / Gemini)
+            │       ├── alfredLLM    → Appel LLM (Mistral / Ollama / Gemini)
             │       └── alfredMCPRegistry → Appels outils MCP
             │
             ├── alfredConversation   → Persistance messages (DB)
-            ├── alfredMemory         → Mémoire persistante (DB)
-            └── alfredScheduler      → Planification différée
+            └── alfredMemory         → Mémoire persistante (DB)
 ```
 
 ## Classes PHP
@@ -98,6 +97,14 @@ Gère les tables `alfred_conversation` et `alfred_message`.
 
 - Les `tool_calls` et métadonnées Gemini (pensées) sont stockés dans la colonne `metadata` (JSON)
 - `getMessages()` reconstruit le format interne complet depuis la DB
+- `buildLlmContext($messages, $maxTurns, $maxToolChars)` (fonction pure) applique le **budget de contexte** avant l'appel au LLM ; la DB n'est jamais modifiée et `getDisplayMessages()` affiche tout
+
+**Budget de contexte** (config : `context_max_turns`, défaut 20 ; `context_tool_result_max_chars`, défaut 2000) :
+- seuls les `maxTurns` derniers tours utilisateur sont envoyés ; la coupe se fait toujours juste avant un message `user`, donc un `assistant` portant des `tool_calls` n'est jamais séparé de ses messages `tool` (pas de `tool_calls` orphelins). Les tours de continuation (message vide) ne comptent pas ;
+- les résultats d'outils antérieurs au dernier message `user` sont tronqués à `maxToolChars` caractères, suivis de `[… résultat tronqué : N caractères au total]` ;
+- `uploaded_file_read` : le base64 est envoyé au LLM pendant l'itération en cours seulement ; la base ne conserve que les métadonnées (`data_omitted: true`). Le fichier reste sur disque et peut être relu.
+
+Test : `php tests/context_builder_test.php` (sans Jeedom).
 
 ### `alfredMigration.class.php` — Migrations de schéma
 
@@ -157,6 +164,7 @@ alfred_schedule     (id INT PK, session_id, instruction TEXT, run_at DATETIME, s
 ## Compatibilité
 
 - **PHP 7.4+** (Jeedom sur Raspberry Pi OS / Debian)
+- Pas de fonctions PHP 8 (`str_contains`, `str_starts_with`, …), ni `match` / `?->`
 - Pas d'utilisation de `CurlHandle`, `enum`, `readonly`, ni d'autres types PHP 8+
 - Pas de dépendances Composer
 
