@@ -202,6 +202,16 @@ class alfred extends eqLogic {
         return $v > 0 ? $v : 10;
     }
 
+    public static function getContextMaxTurns(): int {
+        $v = (int)config::byKey('context_max_turns', __CLASS__);
+        return $v > 0 ? $v : 20;
+    }
+
+    public static function getContextToolResultMaxChars(): int {
+        $v = (int)config::byKey('context_tool_result_max_chars', __CLASS__);
+        return $v > 0 ? $v : 2000;
+    }
+
     public static function tempDisableProvider(string $id, int $seconds): void {
         if ($id === '') return;
         $raw = (string)config::byKey('provider_temp_disabled', __CLASS__);

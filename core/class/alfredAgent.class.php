@@ -534,7 +534,12 @@ class alfredAgent
         $this->pendingMcpErrors = [];
 
         // Load full history
-        $messages = alfredConversation::getMessages($sessionId);
+        // (stored history is untouched; only what is sent to the LLM is reduced)
+        $messages = alfredConversation::buildLlmContext(
+            alfredConversation::getMessages($sessionId),
+            alfred::getContextMaxTurns(),
+            alfred::getContextToolResultMaxChars()
+        );
         $timing['session_load'] = (int)round((microtime(true) - $tPhase) * 1000);
 
         // Flush files registered by background processes (e.g. async scanner) before building the prompt
@@ -718,7 +723,13 @@ class alfredAgent
                 $this->emit('tool_result', ['name' => $tc['name'], 'result' => $result]);
 
                 $tDb = microtime(true);
-                alfredConversation::saveToolResult($sessionId, $tc['id'], $tc['name'], $result, $tc['input']);
+                // Never persist file contents: the LLM gets them this iteration only
+                $storedResult = $result;
+                if ($tc['name'] === 'uploaded_file_read' && is_array($result) && isset($result['data'])) {
+                    unset($storedResult['data']);
+                    $storedResult['data_omitted'] = true;
+                }
+                alfredConversation::saveToolResult($sessionId, $tc['id'], $tc['name'], $storedResult, $tc['input']);
                 $timing['db_writes'] += (int)round((microtime(true) - $tDb) * 1000);
 
                 // Create the pending UI message AFTER the tool result so it appears last in the conversation

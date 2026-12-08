@@ -219,6 +219,24 @@ $_mcpServersJson = is_array($_mcpRaw) ? (json_encode($_mcpRaw) ?: '[]') : ($_mcp
             <span class="help-block col-sm-6">{{Maximum number of tool-call iterations before the agent stops.}}</span>
         </div>
 
+        <div class="form-group">
+            <label class="col-sm-4 control-label">{{Context: max turns}}</label>
+            <div class="col-sm-2">
+                <input type="number" class="configKey form-control" data-l1key="context_max_turns"
+                       min="1" placeholder="20" />
+            </div>
+            <span class="help-block col-sm-6">{{Number of most recent user turns sent to the LLM (the full history stays visible in the app).}}</span>
+        </div>
+
+        <div class="form-group">
+            <label class="col-sm-4 control-label">{{Context: max chars of older tool results}}</label>
+            <div class="col-sm-2">
+                <input type="number" class="configKey form-control" data-l1key="context_tool_result_max_chars"
+                       min="100" placeholder="2000" />
+            </div>
+            <span class="help-block col-sm-6">{{Tool results from previous turns are truncated beyond this size.}}</span>
+        </div>
+
         <!-- ================================================================ -->
         <!-- Memory -->
         <!-- ================================================================ -->
