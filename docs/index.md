@@ -1,6 +1,6 @@
 # Alfred — Documentation
 
-Alfred est un plugin Jeedom qui intègre un assistant IA directement dans votre tableau de bord domotique. Il supporte plusieurs fournisseurs de LLM (Claude, GPT, Gemini), s'appuie sur le protocole MCP pour interagir avec vos équipements, et mémorise des informations entre les sessions.
+Alfred est un plugin Jeedom qui intègre un assistant IA directement dans votre tableau de bord domotique. Il supporte plusieurs fournisseurs de LLM (Mistral, Ollama, Gemini déprécié), s'appuie sur le protocole MCP pour interagir avec vos équipements, et mémorise des informations entre les sessions.
 
 ## Sommaire
 
@@ -20,7 +20,7 @@ Alfred est un plugin Jeedom qui intègre un assistant IA directement dans votre 
 
 ## Fonctionnalités principales
 
-- **Multi-fournisseur** : Anthropic Claude, OpenAI GPT, Google Gemini
+- **Multi-fournisseur** : Mistral, Ollama (local), Google Gemini (déprécié)
 - **Streaming temps réel** : les réponses s'affichent mot par mot
 - **Outils MCP** : Alfred peut contrôler vos équipements Jeedom via JeedomMCP
 - **Mémoire persistante** : Alfred se souvient des informations entre les conversations

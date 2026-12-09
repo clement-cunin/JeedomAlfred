@@ -4,7 +4,7 @@ Alfred is a Jeedom plugin that embeds an AI agent directly into your home automa
 
 ## Features
 
-- **Multi-provider**: Anthropic (Claude), OpenAI (GPT-4o), Google (Gemini)
+- **Multi-provider**: Mistral, Ollama (local), Google Gemini (deprecated)
 - **Agentic**: the LLM calls JeedomMCP tools in a ReAct loop to act on your system
 - **Streaming**: responses stream in real time via Server-Sent Events
 - **Mobile-first**: responsive UI, installable as a PWA on iOS & Android
@@ -14,7 +14,7 @@ Alfred is a Jeedom plugin that embeds an AI agent directly into your home automa
 
 - Jeedom ≥ 4.4
 - [JeedomMCP](https://github.com/clement-cunin/JeedomMCP) plugin installed and configured
-- An API key for at least one LLM provider (Anthropic, OpenAI or Gemini)
+- An API key for at least one LLM provider (Mistral or Gemini), or a local Ollama server
 
 ## Installation
 
@@ -40,16 +40,6 @@ Browser ←── SSE ──→ api/chat.php
 ```
 
 No daemon. PHP handles LLM streaming via `curl` with `CURLOPT_WRITEFUNCTION`, re-streams chunks to the browser as SSE events.
-
-## Development phases
-
-| Phase | Content | Status |
-|-------|---------|--------|
-| 1 | Plugin skeleton, config page, SQL, chat UI structure | ✅ Done |
-| 2 | LLM integration (non-streaming) + provider adapters | 🔜 |
-| 3 | Agent loop (ReAct) + conversation history | 🔜 |
-| 4 | SSE streaming endpoint | 🔜 |
-| 5 | Full chat UI + PWA | 🔜 |
 
 ## License
 

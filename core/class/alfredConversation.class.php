@@ -250,6 +250,63 @@ class alfredConversation
     }
 
     /**
+     * Reduce a message list (internal format, as returned by getMessages()) to the
+     * budget sent to the LLM. Pure function: no DB, nothing is modified in storage.
+     *
+     * - Keeps only the last $maxTurns user turns: the cut always happens right before
+     *   a `user` message, so an assistant message carrying tool_calls is never
+     *   separated from its `tool` messages. Empty user messages (continuation turns)
+     *   are not counted as turns.
+     * - Truncates `tool` results longer than $maxToolChars when they precede the last
+     *   `user` message (i.e. are not part of the current turn).
+     *
+     * @param array $messages     Messages in internal format
+     * @param int   $maxTurns     Max user turns to keep (<= 0 disables the cut)
+     * @param int   $maxToolChars Max chars of an older tool result (<= 0 disables truncation)
+     */
+    public static function buildLlmContext(array $messages, int $maxTurns, int $maxToolChars): array
+    {
+        $isTurn = function (array $m): bool {
+            if (($m['role'] ?? '') !== 'user') return false;
+            // getMessages() prefixes user content with a "[timestamp] " tag
+            $text = trim(preg_replace('/^\[[^\]]*\]\s*/u', '', (string)($m['content'] ?? '')));
+            return $text !== '';
+        };
+
+        $lastUser = -1;
+        foreach ($messages as $i => $m) {
+            if (($m['role'] ?? '') === 'user') $lastUser = $i;
+        }
+
+        $start = 0;
+        if ($maxTurns > 0) {
+            $count = 0;
+            for ($i = count($messages) - 1; $i >= 0; $i--) {
+                if ($isTurn($messages[$i]) && ++$count === $maxTurns) {
+                    $start = $i;
+                    break;
+                }
+            }
+        }
+
+        $out = [];
+        foreach ($messages as $i => $m) {
+            if ($i < $start) continue;
+            if ($maxToolChars > 0
+                && ($m['role'] ?? '') === 'tool'
+                && $i < $lastUser
+                && mb_strlen((string)$m['content'], 'UTF-8') > $maxToolChars
+            ) {
+                $total        = mb_strlen((string)$m['content'], 'UTF-8');
+                $m['content'] = mb_substr($m['content'], 0, $maxToolChars, 'UTF-8')
+                              . "\n[… résultat tronqué : {$total} caractères au total]";
+            }
+            $out[] = $m;
+        }
+        return $out;
+    }
+
+    /**
      * Load messages for display in the UI (includes error messages with error=true flag).
      */
     public static function getDisplayMessages(string $sessionId): array

@@ -4,9 +4,9 @@
 
 - **Jeedom 4.4 ou supérieur**
 - Un compte chez au moins un fournisseur LLM :
-  - [Anthropic](https://console.anthropic.com/) (Claude)
-  - [OpenAI](https://platform.openai.com/) (GPT)
-  - [Google AI Studio](https://aistudio.google.com/) (Gemini)
+  - [Mistral AI](https://console.mistral.ai/)
+  - [Ollama](https://ollama.com/) (local, sans clé)
+  - [Google AI Studio](https://aistudio.google.com/) (Gemini, déprécié)
 - Le plugin **JeedomMCP** installé et configuré (recommandé, pour que Alfred contrôle vos équipements)
 
 ## Installation depuis la Market

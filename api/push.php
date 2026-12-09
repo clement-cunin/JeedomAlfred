@@ -17,9 +17,6 @@ require_once __DIR__ . '/../core/class/alfred.class.php';
 require_once __DIR__ . '/../core/class/alfredPush.class.php';
 
 header('Content-Type: application/json; charset=utf-8');
-header('Access-Control-Allow-Origin: *');
-header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
-header('Access-Control-Allow-Headers: Content-Type, X-API-Key');
 
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     http_response_code(200);
@@ -85,7 +82,7 @@ if ($action === 'subscribe') {
         );
         if ($apiKey !== '' && jeedom::apiAccess($apiKey, 'core')) {
             global $_USER_GLOBAL;
-            $userLogin = is_object($_USER_GLOBAL) ? $_USER_GLOBAL->getLogin() : 'api';
+            $userLogin = is_object($_USER_GLOBAL) ? $_USER_GLOBAL->getLogin() : null;
         }
     }
     if (!$userLogin) {

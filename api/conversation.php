@@ -18,9 +18,6 @@
 require_once dirname(__FILE__) . '/../../../core/php/core.inc.php';
 
 header('Content-Type: application/json; charset=utf-8');
-header('Access-Control-Allow-Origin: *');
-header('Access-Control-Allow-Methods: GET, POST, DELETE, OPTIONS');
-header('Access-Control-Allow-Headers: Content-Type, X-API-Key');
 
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     http_response_code(200);
@@ -45,11 +42,9 @@ if (isConnect()) {
         // jeedom::apiAccess sets $_USER_GLOBAL if the key is a valid user hash
         if (jeedom::apiAccess($apiKey, 'core')) {
             global $_USER_GLOBAL;
+            // Only accept a real Jeedom user (a bare core API key is rejected with 401)
             if (is_object($_USER_GLOBAL)) {
                 $userLogin = $_USER_GLOBAL->getLogin();
-            } else {
-                // Core API key — use a synthetic admin identity
-                $userLogin = 'api';
             }
         }
     }
@@ -200,8 +195,7 @@ function handleAddMessage(string $sessionId, string $userLogin): void
         return;
     }
 
-    // 'api' login (core API key, no real user) acts as admin to bypass ownership check
-    $userProfil = ($userLogin === 'api') ? 'admin' : 'user';
+    $userProfil = 'user';
 
     $agent = new alfredAgent(
         null,

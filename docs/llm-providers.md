@@ -27,7 +27,9 @@ Fournisseur cloud de modèles open-weight (Mistral 7B, Mistral Large, etc.).
 
 ---
 
-## Google Gemini
+## Google Gemini (déprécié)
+
+> ⚠️ L'adaptateur Gemini est **déprécié** : il reste disponible mais n'évolue plus. Préférez Mistral ou Ollama.
 
 Fournisseur cloud Google (famille Gemini 1.5 / 2.0).
 
